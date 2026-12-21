@@ -38,3 +38,6 @@ pid.log
 *.jar
 *.jar.bak
 *.jar.tmp
+
+## 个人面试笔记（本地，不进仓库）
+interview-notes/
