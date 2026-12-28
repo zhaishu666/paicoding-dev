@@ -79,7 +79,7 @@ public class ArticleWriteServiceImpl implements ArticleWriteService {
     @Override
     public Long saveArticle(ArticlePostReq req, Long author) {
         ArticleDO article = ArticleConverter.toArticleDo(req, author);
-        String content = imageService.mdImgReplace(req.getContent());
+        String content = imageService.mdImgReplace(req.getContent());  //事务外:图片处理,可能耗时/调用外部服务
         return transactionTemplate.execute(new TransactionCallback<Long>() {
             @Override
             public Long doInTransaction(TransactionStatus status) {
