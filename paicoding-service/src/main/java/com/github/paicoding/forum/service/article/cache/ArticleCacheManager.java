@@ -13,6 +13,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * @program: pai_coding
@@ -96,7 +97,9 @@ public class ArticleCacheManager {
     }
 
     public void setArticleInfo(long articleId, ArticleDTO articleDTO){
-        RedisClient.setObject(ARTICLE_INFO_PREFIX + articleId, articleDTO);
+        long ttl = articleCacheProperties.getInfoExpireSeconds()
+                + ThreadLocalRandom.current().nextLong(articleCacheProperties.getInfoExpireJitterSeconds() + 1);
+        RedisClient.setObjectWithExpire(ARTICLE_INFO_PREFIX + articleId, articleDTO, ttl);
 //        try {
 //            RedisClient.setStr(ARTICLE_INFO_PREFIX + articleId, OBJECT_MAPPER.writeValueAsString(articleDTO));
 //        } catch (JsonProcessingException e) {

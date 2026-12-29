@@ -26,4 +26,13 @@ public class ArticleCacheProperties {
      */
     private Integer maximumSize = 10;
 
+    /**
+     * 基础超时30分钟
+     */
+    private Long infoExpireSeconds = 1800L;
+
+    /**
+     * 抖动上限300秒
+     */
+    private Long infoExpireJitterSeconds = 300L;
 }

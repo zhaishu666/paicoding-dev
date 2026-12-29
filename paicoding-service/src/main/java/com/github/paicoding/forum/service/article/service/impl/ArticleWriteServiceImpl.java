@@ -10,6 +10,7 @@ import com.github.paicoding.forum.api.model.vo.user.dto.BaseUserInfoDTO;
 import com.github.paicoding.forum.core.permission.UserRole;
 import com.github.paicoding.forum.core.util.NumUtil;
 import com.github.paicoding.forum.core.util.SpringUtil;
+import com.github.paicoding.forum.core.util.TransactionUtil;
 import com.github.paicoding.forum.core.util.id.IdUtil;
 import com.github.paicoding.forum.service.article.cache.ArticleCacheManager;
 import com.github.paicoding.forum.service.article.conveter.ArticleConverter;
@@ -80,7 +81,7 @@ public class ArticleWriteServiceImpl implements ArticleWriteService {
     public Long saveArticle(ArticlePostReq req, Long author) {
         ArticleDO article = ArticleConverter.toArticleDo(req, author);
         String content = imageService.mdImgReplace(req.getContent());  //事务外:图片处理,可能耗时/调用外部服务
-        return transactionTemplate.execute(new TransactionCallback<Long>() {
+        Long articleId = transactionTemplate.execute(new TransactionCallback<Long>() {
             @Override
             public Long doInTransaction(TransactionStatus status) {
                 Long articleId;
@@ -89,7 +90,6 @@ public class ArticleWriteServiceImpl implements ArticleWriteService {
                     log.info("文章发布成功! title={}", req.getTitle());
                 } else {
                     articleId = updateArticle(article, content, req.getTagIds());
-                    articleCacheManager.delArticleInfo(articleId);
                     log.info("文章更新成功！ title={}", article.getTitle());
                 }
                 if (req.getColumnId() != null) {
@@ -99,6 +99,10 @@ public class ArticleWriteServiceImpl implements ArticleWriteService {
                 return articleId;
             }
         });
+        TransactionUtil.registryAfterCommitOrImmediatelyRun(() ->
+                articleCacheManager.delArticleInfo(articleId)
+        );
+        return articleId;
     }
 
     /**

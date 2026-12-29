@@ -13,6 +13,7 @@ import com.github.paicoding.forum.api.model.vo.article.SearchArticleReq;
 import com.github.paicoding.forum.api.model.vo.article.dto.ArticleAdminDTO;
 import com.github.paicoding.forum.api.model.vo.constants.StatusEnum;
 import com.github.paicoding.forum.core.util.SpringUtil;
+import com.github.paicoding.forum.service.article.cache.ArticleCacheManager;
 import com.github.paicoding.forum.service.article.conveter.ArticleStructMapper;
 import com.github.paicoding.forum.service.article.repository.dao.ArticleDao;
 import com.github.paicoding.forum.service.article.repository.dao.ColumnArticleDao;
@@ -44,6 +45,9 @@ public class ArticleSettingServiceImpl implements ArticleSettingService {
 
     @Autowired
     private ColumnArticleDao columnArticleDao;
+
+    @Autowired
+    private ArticleCacheManager articleCacheManager;
 
     @Override
     @CacheEvict(key = "'sideBar_' + #req.articleId", cacheManager = "caffeineCacheManager", cacheNames = "article")
@@ -77,6 +81,7 @@ public class ArticleSettingServiceImpl implements ArticleSettingService {
             }
         }
         articleDao.updateById(article);
+        articleCacheManager.delArticleInfo(article.getId());
 
         if (operateEvent != null) {
             // 发布文章待审核、上线、下线事件
@@ -111,6 +116,7 @@ public class ArticleSettingServiceImpl implements ArticleSettingService {
 
             dto.setDeleted(YesOrNoEnum.YES.getCode());
             articleDao.updateById(dto);
+            articleCacheManager.delArticleInfo(articleId);
 
             // 发布文章删除事件
             SpringUtil.publishEvent(new ArticleMsgEvent<>(this, ArticleEventEnum.DELETE, dto));
@@ -127,6 +133,7 @@ public class ArticleSettingServiceImpl implements ArticleSettingService {
         }
         setArticleStat(articleDO, operate);
         articleDao.updateById(articleDO);
+        articleCacheManager.delArticleInfo(articleId);
     }
 
     private void setArticleStat(ArticleDO articleDO, OperateArticleEnum operate) {

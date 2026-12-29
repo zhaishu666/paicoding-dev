@@ -13,6 +13,7 @@ import org.springframework.util.CollectionUtils;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -40,6 +41,10 @@ public class RedisClient {
 
     public static <T> void setObject(String key, T object){
         template.opsForValue().set(key, object);
+    }
+
+    public static <T> void setObjectWithExpire(String key, T object, long expireSeconds){
+        template.opsForValue().set(key, object, expireSeconds, TimeUnit.SECONDS);
     }
 
     public static Object getObject(String key){
