@@ -40,6 +40,8 @@ import org.elasticsearch.index.query.QueryBuilders;
 import org.elasticsearch.search.SearchHit;
 import org.elasticsearch.search.SearchHits;
 import org.elasticsearch.search.builder.SearchSourceBuilder;
+import org.redisson.api.RLock;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -47,6 +49,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -87,6 +90,11 @@ public class ArticleReadServiceImpl implements ArticleReadService {
 
     @Autowired
     private ArticleCacheManager articleCacheManager;
+
+    @Autowired
+    private RedissonClient redissonClient;
+
+    private static final String ARTICLE_CACHE_LOCK_PREFIX = "lock:article_info:";
 
     // 是否开启ES
     @Value("${elasticsearch.open:false}")
@@ -137,8 +145,7 @@ public class ArticleReadServiceImpl implements ArticleReadService {
         article = articleCacheManager.getArticleInfo(articleId);
 
         if(article == null){
-            article = queryDetailArticleInfo(articleId);
-            articleCacheManager.setArticleInfo(articleId, article);
+            article = rebuildArticleCache(articleId);
         }
 
         // 文章阅读计数+1
@@ -167,6 +174,46 @@ public class ArticleReadServiceImpl implements ArticleReadService {
         return article;
     }
 
+    private ArticleDTO rebuildArticleCache(Long articleId){
+        RLock lock = redissonClient.getLock(ARTICLE_CACHE_LOCK_PREFIX + articleId);
+        boolean locked = false;
+        try{
+            locked = lock.tryLock(500, 3000, TimeUnit.MILLISECONDS);
+            if(locked){  //双重检查
+                ArticleDTO cached = articleCacheManager.getArticleInfo(articleId);
+                if(cached != null){
+                    return cached;
+                }
+                log.info("重建文章缓存, articleId={}", articleId);
+                ArticleDTO article = queryDetailArticleInfo(articleId);
+                articleCacheManager.setArticleInfo(articleId, article);
+                return article;
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            //被中断,查库兜底
+            return queryDetailArticleInfo(articleId);
+        }finally {
+            if(locked && lock.isHeldByCurrentThread()){
+                lock.unlock();
+            }
+        }
+
+        // 没拿到锁：短暂重读缓存 3 次，仍无则查库兜底（不写缓存)
+        for (int i = 0; i < 3; i++) {
+            try{
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+            ArticleDTO cached = articleCacheManager.getArticleInfo(articleId);
+            if(cached != null){
+                return cached;
+            }
+        }
+        return queryDetailArticleInfo(articleId);
+    }
 
     /**
      * 查询文章列表
