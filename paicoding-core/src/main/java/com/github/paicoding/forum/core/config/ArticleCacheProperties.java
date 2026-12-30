@@ -35,4 +35,9 @@ public class ArticleCacheProperties {
      * 抖动上限300秒
      */
     private Long infoExpireJitterSeconds = 300L;
+
+    /**
+     * 空缓存存在的时间
+     * */
+    private Long emptyExpireSeconds = 60L;
 }

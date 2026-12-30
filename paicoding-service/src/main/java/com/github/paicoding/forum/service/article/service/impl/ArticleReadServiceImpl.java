@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.paicoding.forum.api.model.enums.*;
 import com.github.paicoding.forum.api.model.exception.ExceptionUtil;
+import com.github.paicoding.forum.api.model.exception.ForumException;
 import com.github.paicoding.forum.api.model.vo.PageListVo;
 import com.github.paicoding.forum.api.model.vo.PageParam;
 import com.github.paicoding.forum.api.model.vo.PageVo;
@@ -145,6 +146,9 @@ public class ArticleReadServiceImpl implements ArticleReadService {
         article = articleCacheManager.getArticleInfo(articleId);
 
         if(article == null){
+            if(articleCacheManager.isArticleEmpty(articleId)){
+                throw ExceptionUtil.of(StatusEnum.ARTICLE_NOT_EXISTS, articleId);
+            }
             article = rebuildArticleCache(articleId);
         }
 
@@ -185,14 +189,14 @@ public class ArticleReadServiceImpl implements ArticleReadService {
                     return cached;
                 }
                 log.info("重建文章缓存, articleId={}", articleId);
-                ArticleDTO article = queryDetailArticleInfo(articleId);
+                ArticleDTO article = queryDetailWithEmptyCache(articleId);
                 articleCacheManager.setArticleInfo(articleId, article);
                 return article;
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             //被中断,查库兜底
-            return queryDetailArticleInfo(articleId);
+            return queryDetailWithEmptyCache(articleId);
         }finally {
             if(locked && lock.isHeldByCurrentThread()){
                 lock.unlock();
@@ -212,7 +216,18 @@ public class ArticleReadServiceImpl implements ArticleReadService {
                 return cached;
             }
         }
-        return queryDetailArticleInfo(articleId);
+        return queryDetailWithEmptyCache(articleId);
+    }
+
+    private ArticleDTO queryDetailWithEmptyCache(Long articleId){
+        try{
+            return queryDetailArticleInfo(articleId);
+        }catch (ForumException e) {
+            if (e.getStatus().getCode() == StatusEnum.ARTICLE_NOT_EXISTS.getCode()) {
+                articleCacheManager.setArticleEmpty(articleId);
+            }
+            throw e;  //其它业务异常或系统异常原样抛
+        }
     }
 
     /**

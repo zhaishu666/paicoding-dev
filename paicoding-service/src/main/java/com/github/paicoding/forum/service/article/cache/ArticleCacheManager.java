@@ -43,6 +43,16 @@ public class ArticleCacheManager {
 
     public static final String ARTICLE_HOT_COMMENT_PREFIX = "article_hot_comment:";
 
+    public static final String ARTICLE_EMPTY_PREFIX = "article_empty:";
+
+    public boolean isArticleEmpty(long articleId){
+        return Boolean.TRUE.equals(RedisClient.exists(ARTICLE_EMPTY_PREFIX + articleId));
+    }
+
+    public void setArticleEmpty(long articleId){
+        RedisClient.setStrWithExpire(ARTICLE_EMPTY_PREFIX + articleId, "1"
+                , articleCacheProperties.getEmptyExpireSeconds());
+    }
 
     /**
      * 获取文章的评分
@@ -100,6 +110,8 @@ public class ArticleCacheManager {
         long ttl = articleCacheProperties.getInfoExpireSeconds()
                 + ThreadLocalRandom.current().nextLong(articleCacheProperties.getInfoExpireJitterSeconds() + 1);
         RedisClient.setObjectWithExpire(ARTICLE_INFO_PREFIX + articleId, articleDTO, ttl);
+        //清掉可能残留的空标记
+        RedisClient.del(ARTICLE_EMPTY_PREFIX + articleId);
 //        try {
 //            RedisClient.setStr(ARTICLE_INFO_PREFIX + articleId, OBJECT_MAPPER.writeValueAsString(articleDTO));
 //        } catch (JsonProcessingException e) {
