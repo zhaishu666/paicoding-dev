@@ -188,7 +188,7 @@ public class ArticleReadServiceImpl implements ArticleReadService {
                 if(cached != null){
                     return cached;
                 }
-                log.info("重建文章缓存, articleId={}", articleId);
+
                 ArticleDTO article = queryDetailWithEmptyCache(articleId);
                 articleCacheManager.setArticleInfo(articleId, article);
                 return article;
@@ -220,6 +220,11 @@ public class ArticleReadServiceImpl implements ArticleReadService {
     }
 
     private ArticleDTO queryDetailWithEmptyCache(Long articleId){
+        // 先判一次是不是已经缓存了空对象,省得查库
+        if(articleCacheManager.isArticleEmpty(articleId)){
+            throw ExceptionUtil.of(StatusEnum.ARTICLE_NOT_EXISTS, articleId);
+        }
+        log.info("回源查库重建文章缓存, articleId={}", articleId);
         try{
             return queryDetailArticleInfo(articleId);
         }catch (ForumException e) {
