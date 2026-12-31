@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Banner转换
+ * 配置对象转换：ConfigDO ↔ ConfigDTO / ConfigReq。
  *
  * @author XuYifei
  * @date 2024-07-12

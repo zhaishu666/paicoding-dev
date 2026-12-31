@@ -10,7 +10,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 /**
- * 基于雪花算法计算的id生成器
+ * 雪花 ID 生产者：用阻塞队列预生成缓存 id（量不足时异步补充），对外 genId() 取号，避免每次实时计算。
  *
  * @author XuYifei
  * @date 2024-07-12

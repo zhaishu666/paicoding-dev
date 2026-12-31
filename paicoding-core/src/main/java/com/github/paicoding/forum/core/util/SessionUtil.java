@@ -10,6 +10,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
+ * 会话 Cookie 工具：创建/删除 Cookie，从 HttpServletRequest 或 ServerHttpRequest 中按名取 Cookie。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

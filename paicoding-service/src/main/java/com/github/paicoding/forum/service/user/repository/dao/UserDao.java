@@ -17,7 +17,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * UserDao
+ * 用户账号/信息表数据访问：按 id、第三方账号、用户名查用户，按 id 集合批量查（IN，过滤 deleted=0），注册保存与信息更新、用户计数。
  *
  * @author XuYifei
  * @date 2024-07-12

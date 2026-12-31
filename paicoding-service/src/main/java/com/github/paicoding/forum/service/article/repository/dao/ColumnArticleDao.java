@@ -10,7 +10,7 @@ import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
- * 微信搜索「沉默王二」，回复 Java
+ * 专栏-文章关联表数据访问：查专栏当前最大小节号、按文章 id 或 (专栏, 小节) 定位专栏文章。
  *
  * @author 沉默王二
  * @date 5/30/23

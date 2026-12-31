@@ -5,6 +5,8 @@ import org.apache.commons.lang3.math.NumberUtils;
 import java.util.*;
 
 /**
+ * 验证码工具：随机生成数字验证码、判断字符串是否为验证码格式。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

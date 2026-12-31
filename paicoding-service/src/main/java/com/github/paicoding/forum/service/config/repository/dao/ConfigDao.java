@@ -25,6 +25,8 @@ import java.util.Date;
 import java.util.List;
 
 /**
+ * 配置表数据访问：按类型读配置、Banner/公告的查询与统计、全局配置读写（含 PDF 访问计数）。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

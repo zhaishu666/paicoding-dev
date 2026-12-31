@@ -6,6 +6,8 @@ import java.util.Date;
 
 
 /**
+ * 基于 Hutool 雪花算法的 IdGenerator 实现。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

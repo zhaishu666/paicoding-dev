@@ -7,6 +7,8 @@ import com.github.paicoding.forum.service.user.service.help.UserRandomGenHelper;
 import org.apache.commons.lang3.StringUtils;
 
 /**
+ * 用户 AI 信息转换工具：构造初始化用的 UserAiDO。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

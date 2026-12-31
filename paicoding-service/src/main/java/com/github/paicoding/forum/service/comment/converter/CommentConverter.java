@@ -9,7 +9,7 @@ import com.github.paicoding.forum.service.comment.repository.entity.CommentDO;
 import java.util.ArrayList;
 
 /**
- * 评论转换
+ * 评论对象转换：CommentSaveReq → CommentDO，CommentDO → TopCommentDTO / SubCommentDTO。
  *
  * @author XuYifei
  * @date 2024-07-12

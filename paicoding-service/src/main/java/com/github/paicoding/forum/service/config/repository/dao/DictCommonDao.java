@@ -10,6 +10,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
+ * 通用字典表数据访问：一次读出全部字典项。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

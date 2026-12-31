@@ -37,9 +37,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * 文章相关DB操作
- * <p>
- * 多表结构的操作封装，只与DB操作相关
+ * 文章数据访问层：封装 article / article_content 等表的读写（详情拼装、正文保存、分页列表、搜索 LIKE 兜底、热门文章等）。
+ * 只做 DB 操作，业务规则在 ArticleReadServiceImpl / ArticleWriteServiceImpl。
  *
  * @author XuYifei
  * @date 2024-07-12

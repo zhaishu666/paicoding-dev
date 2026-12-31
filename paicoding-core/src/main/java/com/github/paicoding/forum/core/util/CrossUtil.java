@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
 
 /**
+ * 跨域（CORS）工具：按请求的 Origin 回写 Access-Control-Allow-* 响应头。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

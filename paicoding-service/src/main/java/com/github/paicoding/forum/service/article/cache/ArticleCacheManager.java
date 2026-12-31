@@ -16,8 +16,9 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * @program: pai_coding
- * @description: 管理文章相关信息的缓存
+ * 文章相关 Redis 缓存管理器：统一封装 article_info、article_column_relation、article_comments、article_hot_comment、article_score 等 key 的读写与失效。
+ * 已为 article_info 增加 TTL + 随机抖动与空值标记（article_empty:）逻辑。
+ *
  * @author: XuYifei
  * @create: 2024-10-24
  */

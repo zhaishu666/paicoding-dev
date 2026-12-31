@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 文章标签映mapper接口
+ * 文章-标签关联表数据访问：批量保存/更新文章的标签，查询文章标签明细。
  *
  * @author XuYifei
  * @date 2024-07-12

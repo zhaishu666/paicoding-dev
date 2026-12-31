@@ -16,6 +16,9 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
+/**
+ * MapStruct 映射接口：配置相关对象的字段拷贝（编译期生成实现）。
+ */
 @Mapper
 public interface ConfigStructMapper {
     // instance

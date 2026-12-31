@@ -16,7 +16,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
- * 类目Service
+ * 文章分类表数据访问：查全部类目、按条件分页检索与统计分类。
  *
  * @author XuYifei
  * @date 2024-07-12

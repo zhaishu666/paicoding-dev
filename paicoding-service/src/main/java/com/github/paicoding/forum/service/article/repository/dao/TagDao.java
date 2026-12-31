@@ -18,6 +18,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
+ * 标签表数据访问：在线标签搜索/分页/计数、按标签名或 id 查询、分类下的标签。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

@@ -14,6 +14,8 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
+ * JSON 序列化工具：基于 Jackson 的对象/字符串互转与自定义序列化器。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

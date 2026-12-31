@@ -5,6 +5,8 @@ import java.net.ServerSocket;
 import java.util.Random;
 
 /**
+ * Socket/端口工具：判断端口是否可用、在区间内找一个可用 TCP 端口。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

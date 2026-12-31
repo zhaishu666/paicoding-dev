@@ -4,7 +4,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
- * 事务辅助工具类
+ * 事务同步工具：把回调注册到当前 Spring 事务的 beforeCommit / afterCompletion / afterCommit；当前没有事务时立即执行回调。
  *
  * @author XuYifei
  * @date 2024-07-12

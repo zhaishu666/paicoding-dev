@@ -7,6 +7,8 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import jakarta.mail.internet.MimeMessage;
 
 /**
+ * 邮件发送工具：读取发件配置并通过 JavaMail 发送邮件。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

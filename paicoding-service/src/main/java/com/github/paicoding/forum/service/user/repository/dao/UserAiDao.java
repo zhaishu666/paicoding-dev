@@ -21,6 +21,8 @@ import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
+ * 用户 AI/知识星球信息表数据访问：按 userId、星球编号、邀请码查询，初始化与保存绑定信息、星球用户检索与状态批量更新。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

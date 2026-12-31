@@ -19,6 +19,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
+ * 站内通知消息表数据访问：按用户/类型查通知、未读数按状态分组统计、标记已读、按 userId+关联 id+类型查重（消费端幂等用）。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

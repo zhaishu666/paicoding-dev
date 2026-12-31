@@ -17,7 +17,7 @@ import com.github.paicoding.forum.service.user.repository.entity.UserRelationDO;
 import org.springframework.beans.BeanUtils;
 
 /**
- * 用户转换
+ * 用户对象转换：用户保存请求 → UserDO/UserInfoDO，UserInfoDO → BaseUserInfoDTO / SimpleUserInfoDTO，以及用户关系统计拼装。
  *
  * @author XuYifei
  * @date 2024-07-12

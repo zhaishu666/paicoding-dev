@@ -5,6 +5,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
+ * MD5 摘要工具：把字符串/字节数组编码为 16 进制 MD5 串。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

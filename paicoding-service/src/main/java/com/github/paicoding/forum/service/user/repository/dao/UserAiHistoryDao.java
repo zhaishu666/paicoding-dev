@@ -7,6 +7,9 @@ import org.springframework.stereotype.Repository;
 
 import jakarta.annotation.Resource;
 
+/**
+ * 用户 AI 历史记录表（user_ai_history）数据访问：仅继承 MyBatis-Plus 通用 CRUD，暂无自定义查询。
+ */
 @Repository
 public class UserAiHistoryDao extends ServiceImpl<UserAiHistoryMapper, UserAiHistoryDO> {
 

@@ -10,7 +10,7 @@ import java.sql.Date;
 import java.util.List;
 
 /**
- * 请求计数
+ * 站点请求计数表数据访问：按主机+日期读写 PV/UV、PV/UV 日趋势与自增计数。
  *
  * @author XuYifei
  * @date 2024-07-12

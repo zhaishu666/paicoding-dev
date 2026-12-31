@@ -10,7 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * markdown文本中的图片识别
+ * Markdown 图片提取工具：解析 Markdown 文本中的图片地址。
  *
  * @author XuYifei
  * @date 2024-07-12

@@ -13,7 +13,7 @@ import com.vladsch.flexmark.util.data.MutableDataSet;
 import java.util.Arrays;
 
 /**
- * 微信搜索「沉默王二」，回复 Java
+ * Markdown 转 HTML 工具：基于 flexmark 解析 Markdown 并渲染为 HTML。
  *
  * @author 沉默王二
  * @date 4/15/23

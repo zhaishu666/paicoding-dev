@@ -19,6 +19,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
+ * 用户足迹表（user_foot）数据访问：点赞/收藏/阅读/评论等互动状态的单条查询、批量点赞数（GROUP BY）、登录用户已赞集合、文章互动计数统计。
+ * 一行 (user_id, document_id, document_type) 表示一个用户对某篇文章/某条评论的互动。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

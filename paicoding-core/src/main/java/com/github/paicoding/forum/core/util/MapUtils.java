@@ -9,6 +9,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
+ * Map 构造工具：用键值对快速建 Map、把集合按 key/value 函数转成 Map。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

@@ -3,7 +3,7 @@ package com.github.paicoding.forum.core.util;
 import java.nio.ByteBuffer;
 
 /**
- * 压缩工具类
+ * 变长整型（varint）编解码工具：把 long 压缩成字节/字符串，用于节省 id 存储空间。
  *
  * @author XuYifei
  * @date 2024-07-12

@@ -19,6 +19,9 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 /**
+ * Redis 静态操作工具：封装 RedisTemplate 的 String / Object / Hash / ZSet 等读写、过期与增量操作。
+ * 注意：带 keyBytes() 的方法会自动给 key 拼 "pai_" 前缀（setStr/getStr 等），而 setObject/getObject 系列不加前缀，混用会读写到不同的 key。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

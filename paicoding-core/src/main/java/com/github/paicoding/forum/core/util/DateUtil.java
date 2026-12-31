@@ -7,6 +7,8 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 /**
+ * 日期时间工具：时间戳 / Date / LocalDateTime 与字符串互转及常用格式化常量。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

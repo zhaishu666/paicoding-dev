@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
+ * IP 工具：取本机 IPv4、从请求头中解析客户端真实 IP、按 IP 查归属地。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

@@ -3,6 +3,8 @@ package com.github.paicoding.forum.core.util;
 import org.springframework.util.Assert;
 
 /**
+ * 环境工具：识别当前运行环境（dev/test/pre/prod）以及是否为生产环境。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

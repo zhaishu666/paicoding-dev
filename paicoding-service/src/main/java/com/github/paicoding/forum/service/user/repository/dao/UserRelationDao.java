@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * 用户相关DB操作
+ * 用户关注关系表数据访问：关注/粉丝列表与分页、关注关系查询与计数。
  *
  * @author XuYifei
  * @date 2024-07-12

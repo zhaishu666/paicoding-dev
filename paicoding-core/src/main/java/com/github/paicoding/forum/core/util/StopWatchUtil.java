@@ -5,7 +5,7 @@ import org.springframework.util.StopWatch;
 import java.util.concurrent.Callable;
 
 /**
- * 统计耗时工具类, 这个只支持同步的耗时打印，不支持异步的场景
+ * 同步耗时统计工具：按阶段记录并打印耗时（StopWatch 封装），仅适用于同步调用。
  *
  * @author XuYifei
  * @date 2024-07-12

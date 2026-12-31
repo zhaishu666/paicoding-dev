@@ -1,6 +1,8 @@
 package com.github.paicoding.forum.core.util;
 
 /**
+ * 数字小工具：判断 Long/Integer 是否为空或 0、是否大于 0。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

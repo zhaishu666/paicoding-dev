@@ -11,8 +11,8 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 /**
- * @program: pai_coding
- * @description: 用于读取db到缓存/持久化缓存到db的工具类
+ * 把 DB 数据同步到 Redis 的启动预热工具：依据 @CacheType/@CacheKey/@CacheValue 注解把列表数据映射成缓存结构。
+ *
  * @author: XuYifei
  * @create: 2024-10-25
  */

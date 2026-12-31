@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 通用常量
+ * 全局通用常量：消息队列交换机/队列/路由键名、分类名、默认图片、首页轮播等静态常量。
  *
  * @author XuYifei
  * @date 2024/07/10

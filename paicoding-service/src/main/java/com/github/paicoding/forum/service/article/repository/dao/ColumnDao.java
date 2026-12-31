@@ -23,6 +23,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
+ * 专栏表数据访问：专栏列表/分页、专栏文章数与阅读人数统计、专栏文章明细查询。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

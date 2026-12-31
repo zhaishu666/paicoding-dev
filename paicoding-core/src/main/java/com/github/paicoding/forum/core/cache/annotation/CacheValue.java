@@ -6,8 +6,9 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * 缓存注解：标记缓存对象中作为 value 的字段。
+ *
  * @author xuyifei
- * 标记字段是缓存的val
  */
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)

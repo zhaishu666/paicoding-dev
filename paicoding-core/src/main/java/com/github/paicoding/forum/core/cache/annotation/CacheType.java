@@ -8,8 +8,9 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * 缓存注解：标记某个类是可缓存类型，值指定 CacheTypeEnum（声明缓存 key 前缀）。
+ *
  * @author xuyifei
- * 标记缓存类型
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

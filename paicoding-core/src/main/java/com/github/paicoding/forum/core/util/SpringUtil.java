@@ -10,6 +10,8 @@ import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 /**
+ * Spring 容器静态工具：实现 ApplicationContextAware/EnvironmentAware，支持按类型或名字取 Bean、读取配置项（供非 Spring 管理的代码使用）。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

@@ -9,8 +9,8 @@ import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSeriali
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
 /**
- * @program: pai_coding
- * @description: RedisTemplate配置
+ * RedisTemplate Bean 配置：key 用 StringRedisSerializer，value/hashValue 用 Jackson JSON 序列化。
+ *
  * @author: XuYifei
  * @create: 2024-10-31
  */

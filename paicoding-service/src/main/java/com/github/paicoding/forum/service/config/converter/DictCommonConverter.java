@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Banner转换
+ * 字典对象转换：DictCommonDO → DictCommonDTO。
  *
  * @author XuYifei
  * @date 2024-07-12

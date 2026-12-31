@@ -8,6 +8,8 @@ import com.github.paicoding.forum.core.util.id.snowflake.SnowflakeProducer;
 import static com.github.paicoding.forum.core.util.CompressUtil.int2str;
 
 /**
+ * ID 生成入口：默认用雪花生产者（SnowflakeProducer）生成 long / 字符串主键。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

@@ -7,6 +7,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
+ * 文章摘要工具：去掉摘要里的图片/链接、HTML 标签并截断到固定长度（约 256 字）。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

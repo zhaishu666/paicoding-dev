@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * 评论表数据访问：一级评论分页、按一级评论批量取子评论、评论计数与热评查询。
+ *
  * @author XuYifei
  * @date 2024-07-12
  */

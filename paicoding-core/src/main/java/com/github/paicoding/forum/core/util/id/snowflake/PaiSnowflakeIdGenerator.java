@@ -9,9 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.time.LocalDateTime;
 
 /**
- * 自定义实现的雪花算法生成器
- * <p>
- * 时间 + 数据中心(3位) + 机器id(7位) + 序列号(12位)
+ * 自研雪花算法实现：时间戳 + 数据中心位 + 机器位 + 序列号组成 64 位 id。
  *
  * @author XuYifei
  * @date 2024-07-12
