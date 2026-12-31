@@ -2,8 +2,7 @@ package com.github.paicoding.forum.service.comment.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.github.paicoding.forum.api.model.context.ReqInfoContext;
-import com.github.paicoding.forum.api.model.enums.DocumentTypeEnum;
-import com.github.paicoding.forum.api.model.enums.PraiseStatEnum;
+import com.github.paicoding.forum.api.model.exception.ForumException;
 import com.github.paicoding.forum.api.model.vo.PageParam;
 import com.github.paicoding.forum.api.model.vo.comment.dto.BaseCommentDTO;
 import com.github.paicoding.forum.api.model.vo.comment.dto.SubCommentDTO;
@@ -14,13 +13,13 @@ import com.github.paicoding.forum.service.comment.repository.dao.CommentDao;
 import com.github.paicoding.forum.service.comment.repository.entity.CommentDO;
 import com.github.paicoding.forum.service.comment.service.CommentReadService;
 import com.github.paicoding.forum.service.statistics.service.CountService;
-import com.github.paicoding.forum.service.user.repository.entity.UserFootDO;
 import com.github.paicoding.forum.service.user.service.UserFootService;
 import com.github.paicoding.forum.service.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -66,14 +65,19 @@ public class CommentReadServiceImpl implements CommentReadService {
         buildCommentRelation(subComments, topComments);
 
         // 4.挑出需要返回的数据，排序，并补齐对应的用户信息，最后排序返回
-        List<TopCommentDTO> result = new ArrayList<>();
+        List<BaseCommentDTO> all = new ArrayList<>();
+        List<TopCommentDTO> result = new ArrayList<>(comments.size());
         comments.forEach(comment -> {
             TopCommentDTO dto = topComments.get(comment.getId());
-            fillTopCommentInfo(dto);
+            all.add(dto);
+            all.addAll(dto.getChildComments());
             result.add(dto);
         });
 
+        fillCommentInfos(all); //一次性填充所有评论
+
         // 返回结果根据时间进行排序
+        result.forEach(dto -> Collections.sort(dto.getChildComments()));
         Collections.sort(result);
         return result;
     }
@@ -99,52 +103,47 @@ public class CommentReadServiceImpl implements CommentReadService {
         });
     }
 
-    /**
-     * 填充评论对应的信息
-     *
-     * @param comment
-     */
-    private void fillTopCommentInfo(TopCommentDTO comment) {
-        fillCommentInfo(comment);
-        comment.getChildComments().forEach(this::fillCommentInfo);
-        Collections.sort(comment.getChildComments());
-    }
 
-    /**
-     * 填充评论对应的信息，如用户信息，点赞数等
-     *
-     * @param comment
-     */
-    private void fillCommentInfo(BaseCommentDTO comment) {
-        BaseUserInfoDTO userInfoDO = userService.queryBasicUserInfo(comment.getUserId());
-        if (userInfoDO == null) {
-            // 如果用户注销，给一个默认的用户
-            comment.setUserName("默认用户");
-            comment.setUserPhoto("");
-            if (comment instanceof TopCommentDTO) {
-                ((TopCommentDTO) comment).setCommentCount(0);
-            }
-        } else {
-            comment.setUserName(userInfoDO.getUserName());
-            comment.setUserPhoto(userInfoDO.getPhoto());
-            if (comment instanceof TopCommentDTO) {
-                ((TopCommentDTO) comment).setCommentCount(((TopCommentDTO) comment).getChildComments().size());
-            }
-        }
-
-        // 查询点赞数
-        Long praiseCount = countService.queryCommentPraiseCount(comment.getCommentId());
-        comment.setPraiseCount(praiseCount.intValue());
-
-        // 查询当前登录用于是否点赞过
+    private void fillCommentInfos(List<BaseCommentDTO> comments){
+        if(comments.isEmpty()) return;
         Long loginUserId = ReqInfoContext.getReqInfo().getUserId();
-        if (loginUserId != null) {
-            // 判断当前用户是否点过赞
-            UserFootDO foot = userFootService.queryUserFoot(comment.getCommentId(), DocumentTypeEnum.COMMENT.getCode(), loginUserId);
-            comment.setPraised(foot != null && Objects.equals(foot.getPraiseStat(), PraiseStatEnum.PRAISE.getCode()));
-        } else {
-            comment.setPraised(false);
+
+        Set<Long> userIds = comments.stream().map(BaseCommentDTO::getUserId)
+                .filter(Objects::nonNull).collect(Collectors.toSet());
+        Map<Long, BaseUserInfoDTO> userMap = Collections.emptyMap();
+
+        if(!userIds.isEmpty()) {
+            try {
+                userMap = userService.batchQueryBasicUserInfo(userIds).stream()
+                        .collect(Collectors.toMap(BaseUserInfoDTO::getUserId, Function.identity(), (a, b) -> a)); //遇到重复key时选a
+            } catch (ForumException ignore) {
+                /* 全不存在/已注销 → 全走默认用户 */
+                userMap = Collections.emptyMap();
+            }
         }
+
+            Set<Long> commentIds = comments.stream().map(BaseCommentDTO::getCommentId).collect(Collectors.toSet());
+
+            Map<Long, Integer> praiseMap = countService.batchQueryCommentPraiseCount(commentIds);
+            Set<Long> praiseIds = loginUserId == null
+                    ? Collections.emptySet()
+                    : userFootService.listPraisedCommentIds(loginUserId, commentIds);
+
+            for(BaseCommentDTO c : comments){
+                BaseUserInfoDTO u = userMap.get(c.getUserId());
+                if(u == null){
+                    c.setUserName("默认用户");
+                    c.setUserPhoto("");
+                }else {
+                    c.setUserName(u.getUserName());
+                    c.setUserPhoto(u.getPhoto());
+                }
+                if (c instanceof TopCommentDTO) {
+                    ((TopCommentDTO) c).setCommentCount(((TopCommentDTO) c).getChildComments().size());
+                }
+                c.setPraiseCount(praiseMap.getOrDefault(c.getCommentId(), 0));
+                c.setPraised(praiseIds.contains(c.getCommentId()));
+            }
     }
 
     /**
@@ -167,7 +166,11 @@ public class CommentReadServiceImpl implements CommentReadService {
         result.setChildComments(subs);
 
         // 填充评论信息
-        fillTopCommentInfo(result);
+        List<BaseCommentDTO> all = new ArrayList<>();
+        all.add(result);
+        all.addAll(subs);
+        fillCommentInfos(all);
+        Collections.sort(subs);
         return result;
     }
 

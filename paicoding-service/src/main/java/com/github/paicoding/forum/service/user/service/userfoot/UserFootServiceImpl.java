@@ -14,9 +14,7 @@ import com.github.paicoding.forum.service.user.service.UserFootService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -151,6 +149,11 @@ public class UserFootServiceImpl implements UserFootService {
     @Override
     public UserFootStatisticDTO getFootCount() {
         return userFootDao.getFootCount();
+    }
+
+    @Override
+    public Set<Long> listPraisedCommentIds(Long userId, Collection<Long> commentIds) {
+        return userFootDao.listPraisedCommentIds(userId, commentIds);
     }
 
 }

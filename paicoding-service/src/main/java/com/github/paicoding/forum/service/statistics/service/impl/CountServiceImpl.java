@@ -16,6 +16,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
+
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -180,5 +182,10 @@ public class CountServiceImpl implements CountService {
                         CountConstants.COMMENT_COUNT, res.getCommentCount()
                 )
         );
+    }
+
+    @Override
+    public Map<Long, Integer> batchQueryCommentPraiseCount(Collection<Long> commentIds) {
+        return userFootDao.countCommentPraiseBatch(commentIds);
     }
 }

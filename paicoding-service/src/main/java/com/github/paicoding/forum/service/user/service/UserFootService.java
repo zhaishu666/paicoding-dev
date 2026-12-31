@@ -8,7 +8,9 @@ import com.github.paicoding.forum.api.model.vo.user.dto.UserFootStatisticDTO;
 import com.github.paicoding.forum.service.comment.repository.entity.CommentDO;
 import com.github.paicoding.forum.service.user.repository.entity.UserFootDO;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 用户足迹Service接口
@@ -88,4 +90,6 @@ public interface UserFootService {
     UserFootDO queryUserFoot(Long documentId, Integer type, Long userId);
 
     UserFootStatisticDTO getFootCount();
+
+    Set<Long> listPraisedCommentIds(Long userId, Collection<Long> commentIds);
 }

@@ -1,6 +1,7 @@
 package com.github.paicoding.forum.service.user.repository.dao;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.paicoding.forum.api.model.enums.DocumentTypeEnum;
@@ -12,9 +13,10 @@ import com.github.paicoding.forum.api.model.vo.user.dto.UserFootStatisticDTO;
 import com.github.paicoding.forum.service.user.repository.entity.UserFootDO;
 import com.github.paicoding.forum.service.user.repository.mapper.UserFootMapper;
 import org.springframework.stereotype.Repository;
+import org.springframework.util.CollectionUtils;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author XuYifei
@@ -28,6 +30,36 @@ public class UserFootDao extends ServiceImpl<UserFootMapper, UserFootDO> {
                 .eq(UserFootDO::getDocumentType, type)
                 .eq(UserFootDO::getUserId, userId);
         return baseMapper.selectOne(query);
+    }
+
+
+    public Map<Long, Integer> countCommentPraiseBatch(Collection<Long> commentIds){
+        if(CollectionUtils.isEmpty(commentIds)) return Collections.emptyMap();
+        QueryWrapper<UserFootDO> qw = new QueryWrapper<>();
+        //如果数据库改字段编译时不会报错,这里需要注意
+        qw.select("document_id AS commentId", "COUNT(*) AS cnt")
+                .eq("document_type", DocumentTypeEnum.COMMENT.getCode())
+                .eq("praise_stat", PraiseStatEnum.PRAISE.getCode())  //注意:没有点赞的评论不会被查到
+                .in("document_id", commentIds)
+                .groupBy("document_id");
+        Map<Long, Integer> result = new HashMap<>();
+        for(Map<String, Object> row : baseMapper.selectMaps(qw)){
+            //先转成Number,防止直接强转成(long)或者其它类型时抛ClassCastException
+            result.put(((Number)row.get("commentId")).longValue(),
+                    ((Number)row.get("cnt")).intValue());
+        }
+        return result;
+    }
+
+    public Set<Long> listPraisedCommentIds(Long userId, Collection<Long> commentIds){
+        if(userId == null || CollectionUtils.isEmpty(commentIds)) return Collections.emptySet();
+        return lambdaQuery()
+                .select(UserFootDO::getDocumentId)
+                .eq(UserFootDO::getUserId, userId)
+                .eq(UserFootDO::getDocumentType, DocumentTypeEnum.COMMENT.getCode())
+                .eq(UserFootDO::getPraiseStat, PraiseStatEnum.PRAISE.getCode())
+                .in(UserFootDO::getDocumentId, commentIds)
+                .list().stream().map(UserFootDO::getDocumentId).collect(Collectors.toSet());
     }
 
     public List<SimpleUserInfoDTO> listDocumentPraisedUsers(Long documentId, Integer type, int size) {

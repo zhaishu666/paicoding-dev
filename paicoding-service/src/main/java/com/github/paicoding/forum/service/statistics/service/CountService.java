@@ -3,6 +3,9 @@ package com.github.paicoding.forum.service.statistics.service;
 import com.github.paicoding.forum.api.model.vo.user.dto.ArticleFootCountDTO;
 import com.github.paicoding.forum.api.model.vo.user.dto.UserStatisticInfoDTO;
 
+import java.util.Collection;
+import java.util.Map;
+
 /**
  * 计数统计相关
  *
@@ -79,4 +82,6 @@ public interface CountService {
      * @param articleId
      */
     void refreshArticleStatisticInfo(Long articleId);
+
+    Map<Long, Integer> batchQueryCommentPraiseCount(Collection<Long> commentIds);
 }
