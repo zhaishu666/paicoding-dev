@@ -141,7 +141,7 @@ public class CommentReadServiceImpl implements CommentReadService {
                 if (c instanceof TopCommentDTO) {
                     ((TopCommentDTO) c).setCommentCount(((TopCommentDTO) c).getChildComments().size());
                 }
-                c.setPraiseCount(praiseMap.getOrDefault(c.getCommentId(), 0));
+                c.setPraiseCount(praiseMap.getOrDefault(c.getCommentId(), 0)); //为因为0赞而未被查到的评论补0
                 c.setPraised(praiseIds.contains(c.getCommentId()));
             }
     }
