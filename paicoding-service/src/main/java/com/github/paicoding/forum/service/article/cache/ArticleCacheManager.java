@@ -178,6 +178,8 @@ public class ArticleCacheManager {
      */
     public void delArticleInfo(long articleId) {
         RedisClient.delObject(ARTICLE_INFO_PREFIX + articleId);
+        // 写路径失效时同时作废"不存在"的否定缓存，避免删/恢复后 60s 内仍报文章不存在
+        RedisClient.del(ARTICLE_EMPTY_PREFIX + articleId);
     }
 
 }
