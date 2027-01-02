@@ -12,6 +12,7 @@ import com.github.paicoding.forum.service.user.repository.dao.UserFootDao;
 import com.github.paicoding.forum.service.user.repository.entity.UserFootDO;
 import com.github.paicoding.forum.service.user.service.UserFootService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -48,22 +49,34 @@ public class UserFootServiceImpl implements UserFootService {
      * @param operateTypeEnum 操作类型：点赞，评论，收藏等
      */
     @Override
-    public UserFootDO saveOrUpdateUserFoot(DocumentTypeEnum documentType, Long documentId, Long authorId, Long userId, OperateTypeEnum operateTypeEnum) {
+    public UserFootDO saveOrUpdateUserFoot(DocumentTypeEnum documentType, Long documentId,
+                                           Long authorId, Long userId, OperateTypeEnum operateTypeEnum) {
         // 查询是否有该足迹；有则更新，没有则插入
-        UserFootDO readUserFootDO = userFootDao.getByDocumentAndUserId(documentId, documentType.getCode(), userId);
-        if (readUserFootDO == null) {
-            readUserFootDO = new UserFootDO();
-            readUserFootDO.setUserId(userId);
-            readUserFootDO.setDocumentId(documentId);
-            readUserFootDO.setDocumentType(documentType.getCode());
-            readUserFootDO.setDocumentUserId(authorId);
-            setUserFootStat(readUserFootDO, operateTypeEnum);
-            userFootDao.save(readUserFootDO);
-        } else if (setUserFootStat(readUserFootDO, operateTypeEnum)) {
-            readUserFootDO.setUpdateTime(new Date());
-            userFootDao.updateById(readUserFootDO);
+        UserFootDO foot = userFootDao.getByDocumentAndUserId(documentId, documentType.getCode(), userId);
+        if (foot == null) {
+            foot = new UserFootDO();
+            foot.setUserId(userId);
+            foot.setDocumentId(documentId);
+            foot.setDocumentType(documentType.getCode());
+            foot.setDocumentUserId(authorId);
+            setUserFootStat(foot, operateTypeEnum);
+            try{
+                userFootDao.save(foot);
+                return foot;
+            }catch (DuplicateKeyException e){
+                // 并发首次操作：另一个请求先插入了同一唯一键 (user_id, document_id, document_type)
+                foot = userFootDao.getByDocumentAndUserId(documentId, documentType.getCode(), userId);
+                if(foot == null){
+                    throw e; // 极少见：对方回滚/被删，不静默吞掉
+                }
+            }
         }
-        return readUserFootDO;
+
+        if (setUserFootStat(foot, operateTypeEnum)) {
+            foot.setUpdateTime(new Date());
+            userFootDao.updateById(foot);
+        }
+        return foot;
     }
 
 
